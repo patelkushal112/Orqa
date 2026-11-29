@@ -1,0 +1,894 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Enhanced HybridField animations and styles */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Math element styling */
+.math-element {
+  transition: all 0.2s ease;
+}
+
+.math-element:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+}
+
+/* Custom scrollbar for better UX */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #64748b;
+  border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Enhanced focus styles */
+.hybrid-field-container:focus-within {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Drag and drop visual feedback */
+.dragging {
+  opacity: 0.5;
+  transform: rotate(5deg);
+}
+
+.drop-zone {
+  border: 2px dashed #3B82F6;
+  background: rgba(59, 130, 246, 0.05);
+}
+
+/* Modal Animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.3s ease-out;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.4s ease-out;
+}
+
+body {
+  background-color: #ffffff;
+  overflow-y: auto;
+  font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+html, body {
+  /* Enable normal touch scrolling */
+  touch-action: manipulation; /* Optimize for touch while allowing scrolling */
+}
+
+@font-face {
+  font-family: 'Sansation';
+  src: url('/src/assets/fonts/sansation/Sansation-Regular.ttf') format('truetype'),
+       url('/src/assets/fonts/sansation/Sansation-Bold.ttf') format('truetype'),
+       url('/src/assets/fonts/sansation/Sansation-Italic.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Sansation';
+  src: url('/src/assets/fonts/sansation/Sansation-Bold.ttf') format('truetype');
+  font-weight: bold;
+}
+
+@font-face {
+  font-family: 'Sansation';
+  src: url('/src/assets/fonts/sansation/Sansation-Italic.ttf') format('truetype');
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Sansation';
+  src: url('/src/assets/fonts/sansation/Sansation-Light.ttf') format('truetype');
+  font-weight: 300;
+}
+
+/* Utility class for Sansation font */
+.font-sansation {
+  font-family: 'Sansation', sans-serif;
+}
+
+.font-sansation-light {
+  font-family: 'Sansation', sans-serif;
+  font-weight: 300;
+}
+
+.font-sansation-bold {
+  font-family: 'Sansation', sans-serif;
+  font-weight: bold;
+}
+
+/* Hide spinners in all browsers */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Slide in Animation */
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.5s ease-out forwards;
+}
+
+/* Streaming Animation */
+.streaming-text {
+  font-weight: 500;
+  background: linear-gradient(to right, #9ca3af 20%, #aa86ff 40%, #9ca3af 60%, #aa86ff 80%);
+  background-size: 200% auto;
+  color: #000;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: text-gradient-slide 2s linear infinite;
+}
+
+/* Style for when streaming - applies the fade effect */
+.markdown-body.is-streaming {
+  /* Using mask-image for the fade effect */
+  /* This creates a gradient from black (fully visible) to transparent (fully masked/faded) at the bottom */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black calc(100% - 30px), /* Visible for most of the height */
+    transparent 100% /* Fades out in the last 30px */
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black calc(100% - 30px),
+    transparent 100%
+  );
+  /* Optional: For older browsers, you might need a pseudo-element overlay instead of mask-image */
+  /* For instance, if background is solid, you can overlay a matching gradient */
+  /*
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 30px; // Height of the fade
+      background: linear-gradient(to top, rgba(241, 245, 249, 1), rgba(241, 245, 249, 0)); // Match the background color (slate-100)
+      pointer-events: none; // Allow clicks/selection through the gradient
+      transition: opacity 0.5s ease-in-out;
+    }
+  */
+}
+
+/* General Body and Font Settings - MODIFIED */
+.markdown-body {
+  font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif; /* Prefer a modern, readable sans-serif font */
+  line-height: 1.6; /* Increase line height for better readability */
+  color: #333; /* Darker text for better contrast */
+  position: relative; /* Needed for the pseudo-element overlay or mask-image */
+  overflow: hidden; /* Ensure content is clipped if it overflows before mask */
+  transition: mask-image 0.5s ease-in-out; /* Smooth transition for mask removal */
+}
+
+/* Headings - Adjusted em values for text-sm base */
+.markdown-body h1 {
+  font-size: 2.2em; /* Was 2.2em, scaled relative to new base */
+  margin-top: 1.5em;
+  margin-bottom: 0.8em;
+  color: #1A202C;
+  border-bottom: 2px solid #E2E8F0;
+  padding-bottom: 0.3em;
+}
+
+.markdown-body h2 {
+  font-size: 1.8em; /* Was 1.8em, scaled relative to new base */
+  margin-top: 1.2em;
+  margin-bottom: 0.7em;
+  color: #2D3748;
+}
+
+.markdown-body h3 {
+  font-size: 1.5em; /* Was 1.5em, scaled relative to new base */
+  margin-top: 1em;
+  margin-bottom: 0.6em;
+  color: #4A5568;
+}
+
+.markdown-body h4, .markdown-body h5, .markdown-body h6 {
+  font-size: 1.2em; /* Was 1.2em, scaled relative to new base */
+  margin-top: 0.8em;
+  margin-bottom: 0.5em;
+  color: #6A7280;
+}
+
+/* Paragraphs (no change needed here as 1em is now based on text-sm) */
+.markdown-body p {
+  margin-top: 1em;
+  margin-bottom: 1em;
+  line-height: 1.7;
+}
+
+/* Lists */
+.markdown-body ul,
+.markdown-body ol {
+  margin-top: 1em;
+  margin-bottom: 1em;
+  padding-left: 2em;
+}
+
+.markdown-body ul li,
+.markdown-body ol li {
+  margin-bottom: 0.5em;
+}
+
+/* Blockquotes */
+.markdown-body blockquote {
+  border-left: 4px solid #A0AEC0;
+  padding-left: 1em;
+  margin-left: 0;
+  margin-top: 1em;
+  margin-bottom: 1em;
+  color: #555;
+  font-style: italic;
+  background-color: #F8F8F8;
+}
+
+/* Tables */
+.markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.5em;
+  margin-bottom: 1.5em;
+}
+
+.markdown-body th,
+.markdown-body td {
+  border: 1px solid #E2E8F0;
+  padding: 0.8em;
+  text-align: left;
+}
+
+.markdown-body th {
+  background-color: #F8FAFC;
+  font-weight: bold;
+  color: #4A5568;
+}
+
+/* Links */
+.markdown-body a {
+  color: #3B82F6;
+  text-decoration: none;
+}
+
+.markdown-body a:hover {
+  text-decoration: underline;
+}
+
+/* Horizontal Rules */
+.markdown-body hr {
+  border: 0;
+  height: 1px;
+  background-color: #E2E8F0;
+  margin: 2em 0;
+}
+
+/* Code Blocks */
+.markdown-body pre {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: break-all;
+  background-color: #F8FAFC;
+  padding: 1em;
+  border-radius: 30px;
+  overflow-x: auto;
+  margin: 10px;
+  /* Adjust font size for code blocks if needed, relative to current base */
+  font-size: 0.9em; /* Slightly smaller than the main body text for code */
+}
+
+/* Inline Code */
+.markdown-body code {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: break-all;
+  background-color: #F1F5F9;
+  padding: 0.2em 0.4em;
+  border-radius: 5px;
+  font-family: 'Fira Code', 'Roboto Mono', monospace;
+  font-size: 0.9em; /* Keep this relative to the parent text */
+  color: #C2410C;
+}
+
+/* --- Specific LaTeX Formatting --- */
+
+/* Basic styling for both inline and block LaTeX (as rendered by MathJax/KaTeX) */
+.markdown-body .katex-display,
+.markdown-body .katex {
+    font-family: 'KaTeX_Main', 'serif';
+    color: #000000;
+}
+
+/* Inline LaTeX */
+.markdown-body .katex {
+  font-size: 1.1em; /* Keep inline math size consistent with surrounding text (text-sm) */
+  padding-left: 0.1em;
+  padding-right: 0.1em;
+  vertical-align: middle;
+}
+
+/* Block LaTeX */
+.markdown-body .katex-display {
+  display: block;
+  margin-top: 1.5em;
+  margin-bottom: 1.5em;
+  overflow-x: auto;
+  padding: 1em 0.5em;
+  background-color: #FDFDFD;
+  border-left: 3px solid #63B3ED;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  font-size: 1em; /* Ensure block LaTeX also respects the base font size */
+}
+
+/* Optional: If your renderer provides a specific class for the equation number */
+.markdown-body .equation-number {
+  font-size: 0.8em;
+  color: #777;
+  float: right;
+  margin-top: 0.5em;
+  margin-right: 0.5em;
+}
+
+/* --- Accessibility and Responsiveness --- */
+
+/* Image Styling */
+.markdown-body img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1em auto;
+  border-radius: 8px;
+}
+
+/* General responsive adjustments */
+@media (max-width: 768px) {
+  .markdown-body {
+    /* No change to font-size here directly, rely on parent text-sm */
+    padding: 0 1em;
+  }
+
+  .markdown-body h1 {
+    font-size: 1.8em; /* Adjusted for smaller screens, relative to text-sm */
+  }
+
+  .markdown-body h2 {
+    font-size: 1.5em; /* Adjusted for smaller screens, relative to text-sm */
+  }
+
+  .markdown-body ul,
+  .markdown-body ol {
+    padding-left: 1.5em;
+  }
+}
+
+/* ChatUI font colour animation */
+
+@keyframes text-gradient-slide {
+  0% {
+    background-position: 100% 0; /* Start completely off to the left */
+  }
+  100% {
+    background-position: -100% 0; /* Slide completely to the right */
+  }
+}
+
+.animate-text-gradient {
+  background: linear-gradient(to right, #aa86ff, #0f172a, #aa86ff);
+  background-size: 200% auto; /* Make the gradient wider than the text */
+  -webkit-background-clip: text; /* For Webkit browsers (Chrome, Safari, Edge) */
+  background-clip: text;
+  -webkit-text-fill-color: transparent; /* For Webkit browsers */
+  color: transparent; /* Fallback for other browsers */
+  animation: text-gradient-slide 10s linear infinite; /* Removed 'alternate' to make it continuous */
+}
+
+/* If you want a single slide-in effect: */
+@keyframes text-gradient-slide-in {
+  0% {
+    background-position: -100% 0; /* Start completely off to the left */
+  }
+  100% {
+    background-position: 100% 0; /* Slide completely to the right */
+  }
+}
+
+.animate-text-gradient-in {
+  background: linear-gradient(to right, #aa86ff, #0f172a); /* purple to slate-900 */
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent; /* Fallback */
+  animation: text-gradient-slide-in 7s ease-out forwards; /* Play once and hold last frame */
+}
+
+
+/* Pattern 1: Subtle Diagonal Stripes */
+.bg-pattern-1 {
+  background-color: #0F172A; /* Base dark color */
+  background-image: linear-gradient(
+    45deg,
+    #A474F9 25%,
+    transparent 25%,
+    transparent 75%,
+    #A474F9 75%
+  );
+  background-size: 32px 32px; /* Size of the repeating unit */
+  background-position: 0 0;
+}
+
+/* Pattern 2: Simple Staggered Dots */
+.bg-pattern-2 {
+  background-color: #e5e5f7;
+  opacity: 0.8;
+  background-image:  linear-gradient(135deg, #A474F9 25%, transparent 25%), linear-gradient(225deg, #A474F9 25%, transparent 25%), linear-gradient(45deg, #A474F9 25%, transparent 25%), linear-gradient(315deg, #A474F9 25%, #e5e5f7 25%);
+  background-position:  10px 0, 10px 0, 0 0, 0 0;
+  background-size: 20px 20px;
+  background-repeat: repeat;
+}
+
+/* Pattern 3: Staggered Dots */
+.bg-pattern-3 {
+  --s: 62px; /* control the size*/
+  --c1: #0F172A; /* slate-900 */
+  --c2: #A474F9; /* purple-400 */
+  
+  --_c: #0000 75%,var(--c1) 0; 
+  --_g1: conic-gradient(at 20.71% 50%,var(--_c));
+  --_g2: conic-gradient(at 50% 20.71%,var(--_c));
+  background:
+    var(--_g1) calc(var(--s)/ 6.828) calc(var(--s)/2),var(--_g1) calc(var(--s)/-2.828) 0,
+    conic-gradient(from   45deg at 29.29% 29.29%,var(--_c)) calc(var(--s)/-6.828) 0,
+    var(--_g2) calc(var(--s)/2) calc(var(--s)/-2.828),var(--_g2) 0 calc(var(--s)/ 6.828),
+    conic-gradient(from -135deg at 29.29% 70.71%,var(--_c)) calc(var(--s)/-6.828) 0,
+    var(--c2);
+  background-size: var(--s) var(--s), var(--s) var(--s), calc(var(--s)/2) calc(var(--s)/2);
+}
+
+/* Pattern 4: Soft Wavy Lines (using multiple gradients) */
+.bg-pattern-4 {
+  --s: 42px; /* control the size*/
+  --c1: #0F172A; /* slate-900 */
+  --c2: #A474F9; /* purple-400 */
+  --c3: #334155; /* slate-500 */
+  --c4: #8B5CF6; /* violet-500 */
+  
+  background:
+    conic-gradient(from  45deg at 75% 75%, var(--c3) 90deg,var(--c1) 0 180deg,#0000 0),
+    conic-gradient(from -45deg at 25% 25%, var(--c3) 90deg,#0000 0),
+    conic-gradient(from -45deg at 50% 100%,#0000 180deg,var(--c3) 0),
+    conic-gradient(from -45deg,var(--c1) 90deg, var(--c2) 0 225deg,var(--c4) 0);
+  background-size: var(--s) var(--s); 
+}
+
+/* Pattern 5: Psychedelic Wavy Lines & Circles (Mimicking attached image) */
+.bg-pattern-5 {
+  background-color: #e5e5f7;
+  opacity: 0.8;
+  background-image:  repeating-radial-gradient( circle at 0 0, transparent 0, #e5e5f7 10px ), repeating-linear-gradient( #A474F9, #A474F9 );
+}
+
+
+
+/* Pattern 6: Flowing Waves */
+.bg-pattern-6 {
+  background-color: #e5e5f7;
+  opacity: 0.8;
+  background: radial-gradient(circle, transparent 20%, #e5e5f7 20%, #e5e5f7 80%, transparent 80%, transparent), radial-gradient(circle, transparent 20%, #e5e5f7 20%, #e5e5f7 80%, transparent 80%, transparent) 25px 25px, linear-gradient(#A474F9 2px, transparent 2px) 0 -1px, linear-gradient(90deg, #A474F9 2px, #e5e5f7 2px) -1px 0;
+  background-size: 50px 50px, 50px 50px, 25px 25px, 25px 25px;
+}
+
+/* Pattern 7: Abstract Blobs/Organic Shapes */
+.bg-pattern-7 {
+  background-color: #e5e5f7;
+  opacity: 0.8;
+  background-image:  linear-gradient(30deg, #A474F9 12%, transparent 12.5%, transparent 87%, #A474F9 87.5%, #A474F9), linear-gradient(150deg, #A474F9 12%, transparent 12.5%, transparent 87%, #A474F9 87.5%, #A474F9), linear-gradient(30deg, #A474F9 12%, transparent 12.5%, transparent 87%, #A474F9 87.5%, #A474F9), linear-gradient(150deg, #A474F9 12%, transparent 12.5%, transparent 87%, #A474F9 87.5%, #A474F9), linear-gradient(60deg, #A474F977 25%, transparent 25.5%, transparent 75%, #A474F977 75%, #A474F977), linear-gradient(60deg, #A474F977 25%, transparent 25.5%, transparent 75%, #A474F977 75%, #A474F977);
+  background-size: 20px 35px;
+  background-position: 0 0, 0 0, 10px 18px, 10px 18px, 0 0, 10px 18px;
+}
+
+/* Pattern 8: Intersecting Arcs */
+.bg-pattern-8 {
+  background-color: #A474F9; /* Base purple color */
+  background-image:
+    radial-gradient(circle at top left, #FFFFFF 18px, transparent 19px),
+    radial-gradient(circle at bottom right, #0F172A 18px, transparent 19px);
+  background-size: 36px 36px; /* Size of the repeating unit */
+  background-position: 0 0;
+  background-repeat: repeat;
+}
+
+/* Pattern 9: Dynamic Diagonal Halftones */
+.bg-pattern-9 {
+  --s: 32px; /* control the size*/
+  --c1: #0F172A; /* slate-900 */
+  --c2: #A474F9; /* purple-400 */
+  
+  background:
+    conic-gradient(from -45deg,var(--c1) 90deg,#0000 0 180deg,var(--c2) 0 270deg,#0000 0)   
+      0 calc(var(--s)/2)/var(--s) var(--s),    
+    conic-gradient(from 135deg at 50% 0,var(--c1) 90deg,var(--c2) 0)  
+      0 0/calc(2*var(--s)) var(--s);
+}
+
+/* Pattern 10: Jagged / Fragmented */
+.bg-pattern-10 {
+  --s: 139px; /* control the size*/
+  --c1: #0F172A; /* slate-900 */
+  --c2: #A474F9; /* purple-400 */
+  
+  --_g: #0000 52%,var(--c1) 54% 57%,#0000 59%; 
+  background: 
+   radial-gradient(farthest-side at -33.33% 50%,var(--_g)) 0 calc(var(--s)/2),
+   radial-gradient(farthest-side at 50% 133.33%,var(--_g)) calc(var(--s)/2) 0,
+   radial-gradient(farthest-side at 133.33% 50%,var(--_g)),
+   radial-gradient(farthest-side at 50% -33.33%,var(--_g)),
+   var(--c2);
+  background-size: calc(var(--s)/4.667) var(--s),var(--s) calc(var(--s)/4.667);
+}
+
+/* Grid Small Pattern */
+.bg-grid-small {
+  background-color: #ffffff;
+  background-image: 
+    linear-gradient(rgba(0, 0, 0, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* New Light Grid Pattern with Fade Effect */
+.bg-grid-light {
+  background-color: #ffffff;
+  background-image: 
+    linear-gradient(rgba(209, 213, 219, 0.27) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(209, 213, 219, 0.27) 1px, transparent 1px);
+  background-size: 20px 20px;
+  -webkit-mask-image: radial-gradient(ellipse at center, white 50%, transparent 100%);
+  mask-image: radial-gradient(ellipse at center, white 50%, transparent 100%);
+}
+
+
+/* Fade Out Effect for Pricing Cards */
+.fade-out-edges {
+  position: relative;
+}
+
+.fade-out-edges::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 60%,
+    rgba(255, 255, 255, 0.3) 80%,
+    rgba(255, 255, 255, 0.7) 95%,
+    rgba(255, 255, 255, 0.9) 100%
+  );
+  pointer-events: none;
+  border-radius: 1rem;
+  z-index: 1;
+}
+
+/* Landing Page Sequential Animation */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up-1 {
+  opacity: 0;
+  animation: fadeInUp 0.8s ease-out 0.3s forwards;
+}
+
+.animate-fade-in-up-2 {
+  opacity: 0;
+  animation: fadeInUp 0.8s ease-out 1.0s forwards;
+}
+
+.animate-fade-in-up-3 {
+  opacity: 0;
+  animation: fadeInUp 0.8s ease-out 1.7s forwards;
+}
+
+.animate-fade-in-up-4 {
+  opacity: 0;
+  animation: fadeInUp 0.8s ease-out 2.4s forwards;
+}
+
+/* Interactive Features Animations */
+@keyframes slideInFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  0% {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.6);
+  }
+}
+
+/* Feature Card Animations */
+.feature-card {
+  transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.feature-icon {
+  transition: all 0.3s ease;
+}
+
+.feature-card:hover .feature-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.animate-slide-left {
+  opacity: 0;
+  animation: slideInFromLeft 0.8s ease-out forwards;
+}
+
+.animate-slide-right {
+  opacity: 0;
+  animation: slideInFromRight 0.8s ease-out forwards;
+}
+
+.animate-scale-in {
+  opacity: 0;
+  animation: scaleIn 0.8s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Staggered Animations */
+.animate-stagger-1 { animation-delay: 0.1s; }
+.animate-stagger-2 { animation-delay: 0.2s; }
+.animate-stagger-3 { animation-delay: 0.3s; }
+.animate-stagger-4 { animation-delay: 0.4s; }
+
+/* Interactive Tab Styles */
+.feature-tab {
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.feature-tab::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #8B5CF6, #3B82F6);
+  transition: width 0.3s ease;
+}
+
+.feature-tab.active::after {
+  width: 100%;
+}
+
+.feature-tab:hover {
+  color: #8B5CF6;
+}
+
+/* Video Container Hover Effects */
+.video-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.video-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(139, 92, 246, 0.1);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.video-container:hover::before {
+  opacity: 1;
+}
+
+/* Cleanup old sphere animations */
+.animate-move-sphere-1, .animate-move-sphere-2, .animate-move-sphere-3 {
+  animation: none;
+}
+
+/* Keyframes for blob movement */
+@keyframes move-blob-1 {
+  0% { transform: translate(10%, 10%) scale(1); }
+  25% { transform: translate(80%, 20%) scale(1.2); }
+  50% { transform: translate(70%, 80%) scale(0.9); }
+  75% { transform: translate(20%, 70%) scale(1.3); }
+  100% { transform: translate(10%, 10%) scale(1); }
+}
+
+@keyframes move-blob-2 {
+  0% { transform: translate(80%, 80%) scale(1.1); }
+  25% { transform: translate(15%, 85%) scale(0.8); }
+  50% { transform: translate(85%, 15%) scale(1.2); }
+  75% { transform: translate(25%, 25%) scale(1); }
+  100% { transform: translate(80%, 80%) scale(1.1); }
+}
+
+@keyframes move-blob-3 {
+  0% { transform: translate(50%, 50%) scale(1); }
+  25% { transform: translate(10%, 80%) scale(1.1); }
+  50% { transform: translate(80%, 10%) scale(0.9); }
+  75% { transform: translate(90%, 90%) scale(1.2); }
+  100% { transform: translate(50%, 50%) scale(1); }
+}
+
+/* Keyframes for blob shape morphing */
+@keyframes morph-blob-1 {
+  0% { d: path("M300,50 C500,50 550,250 550,300 C550,350 500,550 300,550 C100,550 50,350 50,300 C50,250 100,50 300,50 Z"); }
+  50% { d: path("M300,50 C550,50 500,200 550,300 C550,400 500,550 300,550 C100,550 50,400 50,300 C50,200 50,50 300,50 Z"); }
+  100% { d: path("M300,50 C500,50 550,250 550,300 C550,350 500,550 300,550 C100,550 50,350 50,300 C50,250 100,50 300,50 Z"); }
+}
+
+@keyframes morph-blob-2 {
+  0% { d: path("M350,50 C550,50 600,250 550,350 C500,450 450,550 350,550 C150,550 50,450 50,350 C50,250 150,50 350,50 Z"); }
+  50% { d: path("M350,50 C600,50 550,200 550,350 C550,500 450,550 350,550 C100,550 50,500 50,350 C50,200 100,50 350,50 Z"); }
+  100% { d: path("M350,50 C550,50 600,250 550,350 C500,450 450,550 350,550 C150,550 50,450 50,350 C50,250 150,50 350,50 Z"); }
+}
+
+@keyframes morph-blob-3 {
+  0% { d: path("M250,50 C450,50 500,200 450,250 C400,300 350,450 250,450 C150,450 50,300 50,250 C50,200 50,50 250,50 Z"); }
+  50% { d: path("M250,50 C500,50 450,150 450,250 C450,350 350,450 250,450 C50,450 50,350 50,250 C50,150 100,50 250,50 Z"); }
+  100% { d: path("M250,50 C450,50 500,200 450,250 C400,300 350,450 250,450 C150,450 50,300 50,250 C50,200 50,50 250,50 Z"); }
+}
+
+/* Apply animations */
+.animate-move-blob-1 { animation: move-blob-1 25s ease-in-out infinite; }
+.animate-move-blob-2 { animation: move-blob-2 30s ease-in-out infinite; }
+.animate-move-blob-3 { animation: move-blob-3 20s ease-in-out infinite; }
+.animate-morph-blob-1 { animation: morph-blob-1 12s ease-in-out infinite; }
+.animate-morph-blob-2 { animation: morph-blob-2 15s ease-in-out infinite; }
+.animate-morph-blob-3 { animation: morph-blob-3 10s ease-in-out infinite; }
+
+/* Keyframes for moving gradient background */
+@keyframes gradient-bg {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-gradient-bg {
+  background: linear-gradient(-45deg, #9f76ff, #1e293b, #a78bfa, #0f172a);
+  background-size: 400% 400%;
+  animation: gradient-bg 20s ease-in-out infinite;
+}

@@ -1,0 +1,21 @@
+@media not (pointer: coarse) {
+  math-field::part(virtual-keyboard-toggle) {
+    display: none;
+  }
+}
+
+math-field::part(menu-toggle) {
+  display: none;
+}
+
+.hybrid-editor {
+  outline: none;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.inline-math-field {
+  display: inline-block;
+  vertical-align: middle;
+}
+

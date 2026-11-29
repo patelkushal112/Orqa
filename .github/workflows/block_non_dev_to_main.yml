@@ -1,0 +1,16 @@
+name: Block Non-Development PRs to Main
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  enforce-branch-origin:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Cancel PR if not from development
+        if: github.head_ref != 'development'
+        run: |
+          echo "Error: Only pull requests from 'development' to 'main' are allowed."
+          exit 1
